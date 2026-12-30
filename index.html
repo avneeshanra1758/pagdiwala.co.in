@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>PagdiWala - Royal Turban Styling</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets/images/SiteIcon.webp" type="image/webp">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Gold shimmer effect */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #d4af37, #fff2b2, #d4af37);
+            background-size: 200%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200%;
+            }
+
+            100% {
+                background-position: 200%;
+            }
+        }
+
+        /* Floating animation */
+        .float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* Hover lift */
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .transition-slow {
+            transition: all 0.4s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-[#2b1b17] text-white">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="fixed w-full top-0 left-0 z-50 backdrop-blur-md bg-[#d4af37] shadow-lg border-b-4 border-[#5b0f1a]">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center">
+                <img src="assets/images/PagdiWalaLogo2.png" alt="PagdiWala Logo" class="h-10 sm:h-12 md:h-14 w-auto object-contain">
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center space-x-5 xl:space-x-8 text-white font-medium text-sm xl:text-base">
+
+                <a href="index.html" class="relative group">Home</a>
+                <a href="about.html" class="relative group">About Us</a>
+                <a href="Services.html" class="relative group">Services</a>
+                <a href="Collections.html" class="relative group">Collections</a>
+                <a href="Gallery.html" class="relative group">Gallery</a>
+                <a href="Booking.html" class="relative group">Booking</a>
+                <a href="Blog.html" class="relative group">Blog</a>
+                <a href="Contact.html" class="relative group">Contact</a>
+
+            </nav>
+
+            <!-- Book Button -->
+            <div class="hidden lg:block">
+                <a href="Booking.html"
+                    class="bg-[#5b0f1a] text-white px-5 py-2 rounded-full font-semibold hover:bg-[#7a1626] transition">
+                    Book Now
+                </a>
+            </div>
+
+            <!-- Mobile Button -->
+            <button id="menu-btn" class="lg:hidden text-[#5b0f1a] text-3xl">
+                ☰
+            </button>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#2b1b17] text-white px-6 pb-6">
+
+            <a href="index.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">Home</a>
+            <a href="about.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">About Us</a>
+            <a href="Services.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">Services</a>
+            <a href="Collections.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">Collections</a>
+            <a href="Gallery.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">Gallery</a>
+            <a href="Booking.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">Booking</a>
+            <a href="Blog.html" class="mobile-link block py-3 border-b border-[#d4af37]/30">Blog</a>
+            <a href="Contact.html" class="mobile-link block py-3">Contact</a>
+
+            <a href="Booking.html"
+                class="mobile-link block mt-6 text-center bg-[#5b0f1a] text-white py-3 rounded-full font-semibold">
+                Book Now
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuBtn = document.getElementById("menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            const mobileLinks = document.querySelectorAll(".mobile-link");
+
+            menuBtn.addEventListener("click", function () {
+
+                if (mobileMenu.classList.contains("hidden")) {
+                    mobileMenu.classList.remove("hidden");
+                } else {
+                    mobileMenu.classList.add("hidden");
+                }
+
+            });
+
+            mobileLinks.forEach(function (link) {
+                link.addEventListener("click", function () {
+                    mobileMenu.classList.add("hidden");
+                });
+            });
+
+        });
+
+    </script>
+
+
+
+    <!-- Spacer (important for fixed header) -->
+    <div class="h-20"></div>
+
+
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+
+        <!-- Background Image -->
+        <img src="https://images.unsplash.com/photo-1603570419987-1e4d79e927d5?auto=format&amp;fit=crop&amp;w=1920&amp;q=80"
+            alt=""
+            class="absolute w-full h-full object-cover opacity-30">
+
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#5b0f1a]/80 via-[#3b0a13]/90 to-black"></div>
+
+
+        <!-- TOP PAGDI PRODUCT STRIP -->
+        <div class="absolute top-0 left-0 w-full z-20 
+    bg-gradient-to-r from-[#5b0f1a]/95 via-[#7a1625]/95 to-[#5b0f1a]/95 
+    backdrop-blur-md border-b border-[#d4af37]/40">
+
+            <!-- Mobile Scroll Layout -->
+            <div
+                class="flex md:grid md:grid-cols-10 gap-4 md:gap-6 px-4 py-4 overflow-x-auto md:overflow-visible scrollbar-hide justify-start md:justify-center">
+
+                <!-- ITEM -->
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white flex items-center justify-center group-hover:scale-110 transition">
+                        <img src="assets/images/royal-wedding.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2 text-center">
+                        Royal Wedding
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/groom-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Groom Pagdi
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/punjabi-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Punjabi Pagdi
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/rajputana-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Rajputana
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/wedding-safa.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Wedding Safa
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/kids-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Kids Pagdi
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/premium-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Premium
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/custom-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Custom
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/designer-safa.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Designer
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-center min-w-[70px] md:min-w-0 group">
+                    <div
+                        class="w-12 h-12 sm:w-14 sm:h-14 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-[#d4af37] shadow-lg bg-white group-hover:scale-110 transition">
+                        <img src="assets/images/festival-pagdi.jpg" class="w-full h-full object-cover">
+                    </div>
+                    <p class="text-[10px] sm:text-xs md:text-sm text-white mt-2">
+                        Festival
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- HERO CONTENT -->
+        <div class="relative z-10 px-6 pt-40 md:pt-48 lg:pt-52 max-w-4xl">
+
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold gold-shimmer mb-6 leading-tight">
+                Wear Your Royal Identity
+            </h1>
+
+            <p class="text-sm sm:text-base md:text-lg lg:text-xl text-gray-200 mb-8">
+                Premium Pagdi Rental & Custom Turban Styling for Weddings & Special Occasions
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+
+                <a href="Booking.html">
+                <button
+                    class="bg-[#d4af37] text-black px-8 py-3 rounded-full font-semibold hover:scale-105 transition duration-300 shadow-lg">
+                    🎩 Book Your Pagdi
+                </button>
+                </a>
+
+                <a href="tel:6200426261">
+                    <button
+                        class="border-2 border-[#d4af37] px-8 py-3 rounded-full hover:bg-[#d4af37] hover:text-black transition duration-300">
+                        📞 Call Now
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+
+
+
+
+    <section class="py-16 md:py-20 bg-[#f8f1e5]">
+
+        <!-- Section Heading -->
+        <div class="max-w-7xl mx-auto text-center mb-12 md:mb-14 px-6">
+
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-[#5b0f1a]">
+                New <span class="text-[#d4af37]">Arrivals</span>
+            </h2>
+
+            <div class="w-20 md:w-24 h-1 bg-[#d4af37] mx-auto mt-4 mb-5"></div>
+
+            <p class="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto">
+                Discover our latest collection of premium pagdis designed to bring
+                royal elegance to weddings and grand celebrations.
+            </p>
+
+        </div>
+
+
+        <!-- Product Grid -->
+        <div class="max-w-7xl mx-auto 
+    grid grid-cols-1 
+    sm:grid-cols-2 
+    md:grid-cols-3 
+    lg:grid-cols-4 
+    xl:grid-cols-5 
+    gap-6 md:gap-8 px-6 justify-items-center">
+
+
+            <!-- CARD -->
+            <div class="relative rounded-xl shadow-lg group bg-white overflow-hidden w-[85%] sm:w-full">
+
+                <div class="h-52 sm:h-56 md:h-60 lg:h-64 xl:h-72 overflow-hidden pt-4 md:pt-4 lg:pt-0">
+
+                    <img src="assets/images/img_0194.jpg"
+                        class="w-full h-full object-cover object-[center_23%] transform scale-95 group-hover:scale-100 transition duration-500">
+
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-1/2 bg-[#5b0f1a]/90
+            translate-y-full group-hover:translate-y-0
+            transition-all duration-500 ease-in-out
+            flex flex-col justify-center items-center text-white p-4">
+
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-center">
+                        Royal Wedding Pagdi
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-gray-200 mt-1 text-center">
+                        Premium Groom Style
+                    </p>
+
+                    <button
+                        class="mt-3 bg-[#d4af37] text-black px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold hover:scale-105 transition">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="relative rounded-xl shadow-lg group bg-white overflow-hidden w-[85%] sm:w-full">
+
+                <div class="h-52 sm:h-56 md:h-60 lg:h-64 xl:h-72 overflow-hidden pt-4 md:pt-6 lg:pt-0">
+
+                    <img src="assets/images/img_0195.jpg"
+                        class="w-full h-full object-cover object-[center_20%] transform scale-95 group-hover:scale-100 transition duration-500">
+
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-1/2 bg-[#5b0f1a]/90
+            translate-y-full group-hover:translate-y-0
+            transition-all duration-500 ease-in-out
+            flex flex-col justify-center items-center text-white p-4">
+
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-center">
+                        Punjabi Pagdi
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-gray-200 mt-1 text-center">
+                        Traditional Look
+                    </p>
+
+                    <button
+                        class="mt-3 bg-[#d4af37] text-black px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold hover:scale-105 transition">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="relative rounded-xl shadow-lg group bg-white overflow-hidden w-[85%] sm:w-full">
+
+                <div class="h-52 sm:h-56 md:h-60 lg:h-64 xl:h-72 overflow-hidden pt-4 md:pt-6 lg:pt-0">
+
+                    <img src="assets/images/img_0198.jpg"
+                        class="w-full h-full object-cover object-[center_34%] transform scale-100 group-hover:scale-100 transition duration-500">
+
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-1/2 bg-[#5b0f1a]/90
+            translate-y-full group-hover:translate-y-0
+            transition-all duration-500 ease-in-out
+            flex flex-col justify-center items-center text-white p-4">
+
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-center">
+                        Rajputana Safa
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-gray-200 mt-1 text-center">
+                        Royal Rajput Style
+                    </p>
+
+                    <button
+                        class="mt-3 bg-[#d4af37] text-black px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold hover:scale-105 transition">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="relative rounded-xl shadow-lg group bg-white overflow-hidden w-[85%] sm:w-full">
+
+                <div class="h-52 sm:h-56 md:h-60 lg:h-64 xl:h-72 overflow-hidden pt-4 md:pt-6 lg:pt-0">
+
+                    <img src="assets/images/img_0200.jpg"
+                        class="w-full h-full object-cover object-[center_27%] transform scale-70 group-hover:scale-100 transition duration-500">
+
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-1/2 bg-[#5b0f1a]/90
+            translate-y-full group-hover:translate-y-0
+            transition-all duration-500 ease-in-out
+            flex flex-col justify-center items-center text-white p-4">
+
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-center">
+                        Designer Wedding Safa
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-gray-200 mt-1 text-center">
+                        Elegant Ceremony Look
+                    </p>
+
+                    <button
+                        class="mt-3 bg-[#d4af37] text-black px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold hover:scale-105 transition">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD -->
+            <div class="relative rounded-xl shadow-lg group bg-white overflow-hidden w-[85%] sm:w-full">
+
+                <div class="h-52 sm:h-56 md:h-60 lg:h-64 xl:h-72 overflow-hidden pt-4 md:pt-6 lg:pt-0">
+
+                    <img src="assets/images/img_0202.jpg"
+                        class="w-full h-full object-cover object-[center_20%] transform scale-70 group-hover:scale-100 transition duration-500">
+
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-1/2 bg-[#5b0f1a]/90
+            translate-y-full group-hover:translate-y-0
+            transition-all duration-500 ease-in-out
+            flex flex-col justify-center items-center text-white p-4">
+
+                    <h3 class="text-sm sm:text-base md:text-lg font-semibold text-center">
+                        Premium Groom Pagdi
+                    </h3>
+
+                    <p class="text-xs sm:text-sm text-gray-200 mt-1 text-center">
+                        Luxury Wedding Collection
+                    </p>
+
+                    <button
+                        class="mt-3 bg-[#d4af37] text-black px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold hover:scale-105 transition">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <section class="relative w-full min-h-screen bg-[#f8f1e5] overflow-hidden flex flex-col">
+
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="assets/images/img_0270.jpg" class="w-full h-full object-cover opacity-10">
+        </div>
+
+        <!-- Heading -->
+        <div class="relative z-10 text-center pt-16 pb-8 px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-[#5b0f1a]">
+                Premium Wedding Pagdi Collection
+            </h2>
+
+            <p class="text-gray-600 mt-3 max-w-2xl mx-auto text-sm md:text-base">
+                Discover royal elegance crafted for your special day with luxury handcrafted pagdis.
+            </p>
+        </div>
+
+        <!-- Cards Wrapper -->
+        <div class="relative z-10 flex-1 flex items-center justify-center px-6 md:px-12 pb-12">
+
+            <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
+
+                <!-- LEFT COLUMN -->
+                <div class="flex flex-col items-center gap-10">
+
+                    <div class="premium-card">
+                        <img src="assets/images/img_0243.jpg" class="card-img">
+
+                        <div class="floating-tag top-4 left-4 bg-[#d4af37]">New Arrival</div>
+
+                        <div class="floating-bottom">
+                            Dulha Safa with Stole
+                        </div>
+                    </div>
+
+                    <div class="premium-card">
+                        <img src="assets/images/img_0242.jpg" class="card-img">
+
+                        <div class="floating-tag top-4 left-4 bg-[#5b0f1a]">Traditional</div>
+
+                        <div class="floating-bottom">
+                            Jodhpuri Pachrangi Lahriya
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CENTER CARD -->
+                <div class="flex justify-center">
+                    <div class="premium-card center-card">
+                        <img src="assets/images/img_0239.jpg" class="card-img">
+
+                        <div class="floating-tag top-4 left-4 bg-[#d4af37]">Best Seller</div>
+
+                        <div class="floating-bottom">
+                            Royal Dulha Wedding Turban
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="flex flex-col items-center gap-10">
+
+                    <div class="premium-card">
+                        <img src="assets/images/img_0259.jpg" class="card-img">
+
+                        <div class="floating-tag top-4 left-4 bg-[#5b0f1a]">Premium Design</div>
+
+                        <div class="floating-bottom">
+                            Trishul Printed Groom Safa
+                        </div>
+                    </div>
+
+                    <div class="premium-card">
+                        <img src="assets/images/img_0248.jpg" class="card-img">
+
+                        <div class="floating-tag top-4 left-4 bg-[#d4af37]">Classic</div>
+
+                        <div class="floating-bottom">
+                            Traditional Punjabi Pagdi
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        .premium-card {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            height: 240px;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: 0.4s;
+        }
+
+        .center-card {
+            height: 320px;
+            max-width: 320px;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        .card-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-tag {
+            position: absolute;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            border-radius: 20px;
+        }
+
+        .floating-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            color: white;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+        }
+    </style>
+
+
+
+
+
+
+
+    <!-- ABOUT HIGHLIGHTS -->
+    <section class="py-14 sm:py-16 md:py-20 bg-[#f8f1e5] text-black text-center">
+
+        <!-- Heading -->
+        <div class="px-6 max-w-4xl mx-auto">
+
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl 
+        font-bold mb-4 md:mb-6 text-[#5b0f1a]">
+
+                About PagdiWala
+
+            </h2>
+
+            <p class="text-sm sm:text-base md:text-lg text-gray-700 
+        max-w-3xl mx-auto mb-10 md:mb-12 leading-relaxed">
+
+                At PagdiWala, we bring tradition, elegance, and style together
+                to make your special day unforgettable.
+
+            </p>
+
+        </div>
+
+
+        <!-- Cards -->
+        <div class="grid 
+    grid-cols-1 
+    sm:grid-cols-2 
+    lg:grid-cols-3 
+    gap-6 sm:gap-8 md:gap-10 
+    max-w-6xl mx-auto px-6">
+
+            <!-- CARD 1 -->
+            <div class="bg-white 
+        p-6 sm:p-7 md:p-8 
+        rounded-xl shadow-lg 
+        card-hover 
+        transition-slow">
+
+                <h3 class="text-lg sm:text-xl md:text-2xl 
+            font-bold text-[#5b0f1a] mb-2 md:mb-3">
+
+                    👑 200+ Royal Designs
+
+                </h3>
+
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                    Explore a vast collection of handcrafted pagdis designed
+                    to give every groom a royal appearance.
+                </p>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+            <div class="bg-white 
+        p-6 sm:p-7 md:p-8 
+        rounded-xl shadow-lg 
+        card-hover 
+        transition-slow">
+
+                <h3 class="text-lg sm:text-xl md:text-2xl 
+            font-bold text-[#5b0f1a] mb-2 md:mb-3">
+
+                    🎨 Custom Color Matching
+
+                </h3>
+
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                    Perfectly match your pagdi with your outfit, wedding theme,
+                    and celebration style.
+                </p>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div class="bg-white 
+        p-6 sm:p-7 md:p-8 
+        rounded-xl shadow-lg 
+        card-hover 
+        transition-slow">
+
+                <h3 class="text-lg sm:text-xl md:text-2xl 
+            font-bold text-[#5b0f1a] mb-2 md:mb-3">
+
+                    🚗 On-site Groom Styling
+
+                </h3>
+
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                    Our professional stylists come to your location and
+                    prepare you with royal elegance.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        /* Hover animation */
+
+        .card-hover {
+            transition: all .35s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+        }
+
+
+        /* Smooth transitions */
+
+        .transition-slow {
+            transition: all .4s ease;
+        }
+
+
+        /* Mobile spacing improvement */
+
+        @media (max-width:640px) {
+
+            .card-hover {
+                padding: 22px;
+            }
+
+        }
+    </style>
+
+
+
+    <section class="py-14 sm:py-16 md:py-20 bg-gradient-to-b from-[#f8f1e5] to-white overflow-hidden">
+
+        <!-- Heading -->
+        <div class="text-center mb-10 sm:mb-12 md:mb-14 px-6">
+
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#5b0f1a]">
+                Our <span class="text-[#d4af37]">Royal Collection</span>
+            </h2>
+
+            <p class="text-sm sm:text-base md:text-lg text-gray-600 mt-3 sm:mt-4 max-w-2xl mx-auto">
+                Discover our handcrafted pagdis designed to add royal elegance to weddings,
+                celebrations and traditional ceremonies.
+            </p>
+
+            <div class="w-16 sm:w-20 md:w-24 h-1 bg-[#d4af37] mx-auto mt-4 sm:mt-5"></div>
+
+        </div>
+
+
+        <!-- Scroll Container -->
+        <div class="relative w-full overflow-hidden">
+
+            <div class="flex gap-4 sm:gap-6 animate-scroll hover:[animation-play-state:paused]" id="pagdiSlider">
+
+                <!-- CARD 1 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0204.jpg" class="pagdi-img object-[center_30%]">
+                    <div class="pagdi-text">
+                        <h3>Royal Wedding Pagdi</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0206.jpg" class="pagdi-img object-[center_28%]">
+                    <div class="pagdi-text">
+                        <h3>Punjabi Pagdi</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0211.jpg" class="pagdi-img object-[center_30%]">
+                    <div class="pagdi-text">
+                        <h3>Rajputana Safa</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0215.jpg" class="pagdi-img">
+                    <div class="pagdi-text">
+                        <h3>Designer Safa</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0218.jpg" class="pagdi-img">
+                    <div class="pagdi-text">
+                        <h3>Groom Special Pagdi</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0222.jpg" class="pagdi-img object-[center_30%]">
+                    <div class="pagdi-text">
+                        <h3>Festival Pagdi</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 7 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0227.jpg" class="pagdi-img object-[center_30%]">
+                    <div class="pagdi-text">
+                        <h3>Premium Silk Pagdi</h3>
+                    </div>
+                </div>
+
+                <!-- CARD 8 -->
+                <div class="pagdi-card">
+                    <img src="assets/images/img_0237.jpg" class="pagdi-img">
+                    <div class="pagdi-text">
+                        <h3>Custom Wedding Pagdi</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        /* CARD STYLE */
+
+        .pagdi-card {
+            min-width: 200px;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            transition: all .35s ease;
+        }
+
+        .pagdi-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+        }
+
+
+        /* IMAGE */
+
+        .pagdi-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+
+        /* TEXT */
+
+        .pagdi-text {
+            padding: 12px;
+            text-align: center;
+        }
+
+        .pagdi-text h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #5b0f1a;
+        }
+
+
+        /* AUTO SCROLL */
+
+        @keyframes scroll {
+
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+
+        }
+
+        .animate-scroll {
+            animation: scroll 28s linear infinite;
+        }
+
+
+        /* TABLET */
+
+        @media (min-width:640px) {
+
+            .pagdi-card {
+                min-width: 230px;
+            }
+
+            .pagdi-img {
+                height: 210px;
+            }
+
+            .pagdi-text h3 {
+                font-size: 16px;
+            }
+
+        }
+
+
+        /* DESKTOP */
+
+        @media (min-width:1024px) {
+
+            .pagdi-card {
+                min-width: 260px;
+            }
+
+            .pagdi-img {
+                height: 250px;
+            }
+
+            .pagdi-text h3 {
+                font-size: 17px;
+            }
+
+        }
+
+
+        /* MOBILE TOUCH SCROLL */
+
+        @media (max-width:768px) {
+
+            .animate-scroll {
+                animation: none;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 10px;
+            }
+
+            .pagdi-card {
+                scroll-snap-align: start;
+            }
+
+        }
+    </style>
+
+    <!-- SERVICES -->
+    <section class="py-14 sm:py-16 md:py-20 bg-[#5b0f1a] text-center overflow-hidden">
+
+        <!-- Heading -->
+        <div class="px-4 sm:px-6">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-10 md:mb-14 gold-shimmer">
+                Our Services
+            </h2>
+        </div>
+
+
+        <!-- Cards Container -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+
+                <!-- CARD 1 -->
+                <div class="bg-[#2b1b17] p-6 sm:p-7 md:p-8 rounded-xl shadow-lg card-hover transition-all duration-500">
+
+                    <div class="text-4xl sm:text-5xl mb-4">
+                        👑
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-white">
+                        Wedding Pagdi Styling
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                        Exclusive royal wedding styling crafted to give the groom a majestic and traditional look.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 2 -->
+                <div class="bg-[#2b1b17] p-6 sm:p-7 md:p-8 rounded-xl shadow-lg card-hover transition-all duration-500">
+
+                    <div class="text-4xl sm:text-5xl mb-4">
+                        🎩
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-white">
+                        Pagdi Rental
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                        Choose from our premium rental collection of elegant pagdis for weddings and celebrations.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 3 -->
+                <div class="bg-[#2b1b17] p-6 sm:p-7 md:p-8 rounded-xl shadow-lg card-hover transition-all duration-500">
+
+                    <div class="text-4xl sm:text-5xl mb-4">
+                        🪡
+                    </div>
+
+                    <h3 class="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-white">
+                        Custom Design
+                    </h3>
+
+                    <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                        Get a pagdi specially designed to match your outfit, wedding theme, and royal personality.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        /* Hover Animation */
+
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* Gold shimmer heading */
+
+        .gold-shimmer {
+            background: linear-gradient(90deg,
+                    #d4af37,
+                    #fff3c4,
+                    #d4af37);
+            background-size: 200% auto;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+    </style>
+
+
+
+
+
+
+
+    <!-- FEATURED COLLECTIONS -->
+    <section class="relative py-14 bg-[#f8f1e5] text-black text-center overflow-hidden">
+
+        <!-- Animated Background Glow -->
+        <div class="absolute -top-20 -left-20 w-60 h-60 bg-[#d4af37]/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute bottom-0 right-0 w-72 h-72 bg-[#5b0f1a]/10 rounded-full blur-3xl animate-pulse"></div>
+
+        <!-- Heading -->
+        <h2 class="text-3xl md:text-4xl font-bold mb-3 text-[#5b0f1a]">
+            Featured Collections
+        </h2>
+        <div class="w-20 h-1 bg-[#d4af37] mx-auto mb-10 rounded-full"></div>
+
+        <!-- Cards Grid -->
+        <div
+            class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 max-w-7xl mx-auto px-6 relative z-10">
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0244.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Rajputi Safa</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Traditional royal style worn in Rajput weddings and
+                        ceremonies.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0195.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Punjabi Turban</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Bold and vibrant turban style popular in Punjabi
+                        weddings.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0226.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Jodhpuri Pagdi</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Elegant Marwari pagdi inspired by royal Jodhpur
+                        tradition.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0234.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Maharaja Style</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Premium royal turban style inspired by historic kings.
+                    </p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0243.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Groom Special</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Exclusive wedding turban specially designed for grooms.
+                    </p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0239.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Royal Engagement</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Stylish and graceful safa ideal for engagement
+                        ceremonies.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0279.jpg"
+                        class="w-full h-full object-cover object-[center_24%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Wedding Safa</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Elegant wedding safa for traditional celebrations.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0290.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Bandhani Safa</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Colorful bandhani pattern turban with traditional charm.
+                    </p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0288.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Silk Royal Pagdi</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Luxurious silk pagdi with a premium royal look.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0287.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Traditional Safa</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Classic Rajasthani safa suitable for festive events.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0285.jpg"
+                        class="w-full h-full object-cover object-[center_22%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Wedding Party Safa</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Perfect safa style for wedding guests and family members.
+                    </p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Card -->
+            <div
+                class="group bg-white rounded-lg shadow-sm overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-lg hover:shadow-[#d4af37]/30 transition">
+                <div class="relative h-32 overflow-hidden">
+                    <img src="assets/images/img_0281.jpg"
+                        class="w-full h-full object-cover object-[center_30%] group-hover:scale-105 transition duration-500">
+                </div>
+                <div class="p-3 flex flex-col flex-grow">
+                    <h3 class="font-semibold text-sm md:text-base mb-1">Classic Marwari Safa</h3>
+                    <p class="text-gray-500 text-xs flex-grow">Authentic Marwari pagdi reflecting rich cultural
+                        heritage.</p>
+                    <a href="https://wa.me/916200426261" target="_blank">
+                        <button
+                        class="mt-3 bg-[#d4af37] px-3 py-1 text-xs rounded-full font-semibold hover:scale-105 transition">
+                        Book Now
+                    </button>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+    <!-- CTA SECTION -->
+
+    <section class="py-14 sm:py-16 md:py-20 lg:py-24 bg-[#5b0f1a] text-center overflow-hidden">
+
+        <!-- Content Wrapper -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Heading -->
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold gold-shimmer mb-6 leading-snug">
+                Make Your Wedding <span class="block sm:inline">Truly Royal</span>
+            </h2>
+
+            <!-- Description (optional but improves layout) -->
+            <p class="text-sm sm:text-base md:text-lg text-gray-200 max-w-2xl mx-auto mb-8 md:mb-10">
+                Experience the elegance of traditional pagdi styling crafted specially
+                for grooms and wedding celebrations.
+            </p>
+
+            <!-- Buttons -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-6">
+
+                <!-- Book Button -->
+                 <a href="Contact.html">
+                <button class="w-full sm:w-auto bg-[#d4af37] text-black px-7 sm:px-8 py-3 sm:py-3.5 
+                rounded-full font-semibold text-sm sm:text-base md:text-lg
+                hover:scale-105 hover:shadow-xl transition duration-300">
+
+                    Book Appointment
+
+                </button>
+                </a>
+
+                <!-- WhatsApp Button -->
+                 <a href="https://wa.me/916200426261" target="_blank">
+                <button class="w-full sm:w-auto border-2 border-[#d4af37] text-white
+                px-7 sm:px-8 py-3 sm:py-3.5 rounded-full
+                text-sm sm:text-base md:text-lg font-semibold
+                hover:bg-[#d4af37] hover:text-black
+                hover:shadow-xl hover:scale-105
+                transition duration-300">
+
+                    WhatsApp Now
+
+                </button>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        /* Gold shimmer heading */
+
+        .gold-shimmer {
+            background: linear-gradient(90deg,
+                    #d4af37,
+                    #fff3c4,
+                    #d4af37);
+            background-size: 200% auto;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+    </style>
+
+
+
+    <!-- Floating Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col gap-4 z-50">
+
+        <!-- Call Button -->
+        <a href="tel:+916200426261" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#5b0f1a] text-white text-2xl
+        shadow-lg animate-pulse hover:scale-110 transition duration-300">
+
+            📞
+
+        </a>
+
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/916200426261" target="_blank" class="flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white text-2xl
+        shadow-lg animate-pulse hover:scale-110 transition duration-300">
+
+            💬
+
+        </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#2b1b17] text-gray-300 pt-16 pb-8">
+
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+
+            <!-- Brand Info -->
+            <div>
+                <h2 class="text-2xl font-bold text-[#d4af37] mb-4">PagdiWala</h2>
+                <p class="text-sm leading-relaxed">
+                    PagdiWala is your trusted partner for premium wedding pagdi styling,
+                    rentals, and custom royal turban designs. We bring tradition,
+                    elegance, and perfection to your special day.
+                </p>
+
+                <!-- Social Icons -->
+                <div class="flex space-x-4 mt-6 text-xl">
+                    <a href="#" class="hover:text-[#d4af37] transition">🌐</a>
+                    <a href="#" class="hover:text-[#d4af37] transition">📸</a>
+                    <a href="#" class="hover:text-[#d4af37] transition">📘</a>
+                    <a href="#" class="hover:text-[#d4af37] transition">▶</a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-semibold text-[#d4af37] mb-4">Quick Links</h3>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="index.html" class="hover:text-[#d4af37] transition">Home</a></li>
+                    <li><a href="about.html" class="hover:text-[#d4af37] transition">About Us</a></li>
+                    <li><a href="Services.html" class="hover:text-[#d4af37] transition">Services</a></li>
+                    <li><a href="Collections.html" class="hover:text-[#d4af37] transition">Collections</a></li>
+                    <li><a href="Gallery.html" class="hover:text-[#d4af37] transition">Gallery</a></li>
+                    <li><a href="Booking.html" class="hover:text-[#d4af37] transition">Booking</a></li>
+                    <li><a href="Blog.html" class="hover:text-[#d4af37] transition">Blog</a></li>
+                    <li><a href="Contact.html" class="hover:text-[#d4af37] transition">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Our Services -->
+            <div>
+                <h3 class="text-lg font-semibold text-[#d4af37] mb-4">Our Services</h3>
+                <ul class="space-y-3 text-sm">
+                    <li>👑 Wedding Pagdi Styling</li>
+                    <li>🎩 Pagdi Rental</li>
+                    <li>🪡 Custom Pagdi Design</li>
+                    <li>👨‍👩‍👦 Baraat Group Styling</li>
+                    <li>📸 Pre-Wedding Styling</li>
+                    <li>🏵️ Corporate & Event Styling</li>
+                </ul>
+            </div>
+
+            <!-- Contact Info + Newsletter -->
+            <div>
+                <h3 class="text-lg font-semibold text-[#d4af37] mb-4">Contact Us</h3>
+
+                <p class="text-sm mb-2">📍 Your City, India</p>
+                <p class="text-sm mb-2">📞 +91 62004 26261</p>
+                <p class="text-sm mb-4">✉ info@pagdiwala.com</p>
+
+                <!-- Newsletter -->
+                <h4 class="text-sm font-semibold text-[#d4af37] mb-3">Subscribe for Styling Tips</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Your Email"
+                        class="w-full px-3 py-2 rounded-l-md text-black text-sm focus:outline-none">
+                    <button class="bg-[#d4af37] text-black px-4 rounded-r-md font-semibold hover:opacity-90 transition">
+                        Join
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom Line -->
+        <div class="border-t border-[#d4af37]/20 mt-12 pt-6 text-center text-gray-400 px-4">
+
+            <p class="text-sm mb-2">
+                © 2026 PagdiWala. All Rights Reserved.
+            </p>
+
+            <p class="text-xs sm:text-sm">
+                Designed and Developed by
+                <a href="#" class="text-[#d4af37] hover:underline font-medium">
+                    Anra Solutions Pvt. Ltd.
+                </a>
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
